@@ -4,13 +4,8 @@ services:
     build: ./requirements/mariadb
     container_name: mariadb
     image: mariadb
-    restart: always
+    restart: on-failure
     env_file: .env
-    environment:
-      - MYSQL_DATABASE=${MYSQL_DATABASE}
-      - MYSQL_USER=${MYSQL_USER}
-      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
-      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
     volumes:
       - db_data:/var/lib/mysql
     networks:
@@ -20,20 +15,8 @@ services:
     build: ./requirements/wordpress
     container_name: wordpress
     image: wordpress
-    restart: always
+    restart: on-failure
     env_file: .env
-    environment:
-      - MYSQL_DATABASE=${MYSQL_DATABASE}
-      - MYSQL_USER=${MYSQL_USER}
-      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
-      - DOMAIN_NAME=${DOMAIN_NAME}
-      - WP_TITLE=${WP_TITLE}
-      - WP_ADMIN_USER=${WP_ADMIN_USER}
-      - WP_ADMIN_PASSWORD=${WP_ADMIN_PASSWORD}
-      - WP_ADMIN_EMAIL=${WP_ADMIN_EMAIL}
-      - WP_USER=${WP_USER}
-      - WP_USER_EMAIL=${WP_USER_EMAIL}
-      - WP_USER_PASSWORD=${WP_USER_PASSWORD}
     volumes:
       - wp_data:/var/www/html
     networks:
@@ -45,7 +28,7 @@ services:
     build: ./requirements/nginx
     container_name: nginx
     image: nginx
-    restart: always
+    restart: on-failure
     ports:
       - "443:443"
     volumes:
@@ -72,3 +55,9 @@ volumes:
 networks:
   inception:
     driver: bridge
+
+# you can remove driver: local in volumes because it's the default
+
+# you can remove driver: bridge in networks because it's the default
+
+# and you can even delet the network part because  by default, Compose already creates a network for you, even if you write nothing at all. If your compose file has zero networks: section, Compose still automatically creates a bridge network and joins every service in that compose file to it automatically

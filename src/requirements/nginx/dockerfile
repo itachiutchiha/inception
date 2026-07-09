@@ -8,14 +8,11 @@ RUN apt-get update && apt-get install -y \
 COPY conf/nginx.conf /etc/nginx/conf.d/wordpress.conf
 
 RUN mkdir -p /etc/nginx/ssl && \
-    openssl req -x509 -nodes -days 365 \
+    openssl req -x509 -nodes \
     -newkey rsa:2048 \
     -keyout /etc/nginx/ssl/inception.key \
     -out /etc/nginx/ssl/inception.crt \
-    -subj "/CN=oussama.42.fr"
-
-# RUN ln -s /etc/nginx/sites-available/wordpress.conf /etc/nginx/sites-enabled/wordpress.conf && \
-#     rm -f /etc/nginx/sites-enabled/default
+    -subj "/C=MA/ST=Khouribga/L=Khouribga/O=42School/CN=oussama.42.fr"
 
 EXPOSE 443
 

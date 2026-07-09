@@ -25,9 +25,9 @@ fi
 if [ ! -f wp-config.php ]; then
     echo "Creating WordPress configuration..."
     wp config create \
-        --dbname=${MYSQL_DATABASE} \
-        --dbuser=${MYSQL_USER} \
-        --dbpass=${MYSQL_PASSWORD} \
+        --dbname="${MYSQL_DATABASE}" \
+        --dbuser="${MYSQL_USER}" \
+        --dbpass="${MYSQL_PASSWORD}" \
         --dbhost=mariadb \
         --allow-root
 fi
@@ -41,19 +41,22 @@ set -e
 if [ $IS_INSTALLED -ne 0 ]; then
     echo "Installing WordPress core..."
     wp core install \
-        --url=${DOMAIN_NAME} \
-        --title=${WP_TITLE} \
-        --admin_user=${WP_ADMIN_USER} \
-        --admin_password=${WP_ADMIN_PASSWORD} \
-        --admin_email=${WP_ADMIN_EMAIL} \
+        --url="${DOMAIN_NAME}" \
+        --title="${WP_TITLE}" \
+        --admin_user="${WP_ADMIN_USER}" \
+        --admin_password="${WP_ADMIN_PASSWORD}" \
+        --admin_email="${WP_ADMIN_EMAIL}" \
         --allow-root
+
 
     echo "Creating secondary user..."
     wp user create \
-        ${WP_USER} ${WP_USER_EMAIL} \
-        --user_pass=${WP_USER_PASSWORD} \
+        "${WP_USER}" "${WP_USER_EMAIL}" \
+        --user_pass="${WP_USER_PASSWORD}" \
         --role=author \
         --allow-root
+    
+    wp theme install astra --activate --allow-root
 fi
 
 
