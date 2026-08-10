@@ -1,19 +1,17 @@
 #!/bin/bash
 set -e
 
-# Wait for MariaDB to be fully ready
-# while ! mysqladmin ping -h"mariadb" --silent; do
-#     echo "Waiting for MariaDB..."
-#     sleep 2
-# done
+echo "--------"
+pwd
+ls -al
+ls -al /run 
+echo "--------"
+mkdir -p /run/php
 
 while ! mysqladmin ping -h"mariadb" -u"${MYSQL_USER}" -p"${MYSQL_PASSWORD}" --silent; do
     echo "Waiting for MariaDB..."
     sleep 2
 done
-
-# mkdir -p /var/www/html/
-# cd /var/www/html/
 
 # 1. Check if WordPress core files are missing
 if [ ! -f wp-load.php ]; then
@@ -63,9 +61,6 @@ fi
 # Crucial fix for Inception: Ensure ownership and PHP runtime directories exist
 echo "Setting permissions..."
 chown -R www-data:www-data /var/www/html
-# mkdir -p /run/php/
-
-
 
 echo "Starting PHP-FPM..."
 exec php-fpm7.4 -F

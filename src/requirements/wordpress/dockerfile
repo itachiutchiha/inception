@@ -4,10 +4,6 @@ RUN apt-get update && apt-get install -y \
     php7.4 \
     php7.4-fpm \
     php7.4-mysql \
-    # php7.4-curl \
-    # php7.4-gd \
-    # php7.4-mbstring \
-    # php7.4-xml \
     curl \
     mariadb-client \
     && rm -rf /var/lib/apt/lists/*
@@ -20,8 +16,6 @@ COPY conf/www.conf /etc/php/7.4/fpm/pool.d/www.conf
 
 COPY tools/init.sh /usr/local/bin/init.sh
 RUN chmod +x /usr/local/bin/init.sh
-
-RUN mkdir -p /run/php
 
 WORKDIR /var/www/html
 

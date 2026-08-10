@@ -44,13 +44,13 @@ volumes:
     driver_opts:
       type: none
       o: bind
-      device: /home/oussama/data/db
+      device: ${HOME}/data/db
   wp_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: /home/oussama/data/wp
+      device: ${HOME}/data/wp
 
 networks:
   inception:
