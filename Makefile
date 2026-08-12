@@ -27,10 +27,6 @@ fclean : clean
 	@sudo rm -rf $(VOLUMES_PATH)
 	@echo "Deep cleanup finished ✅️✅️"
 
-logs :
-	@echo "[DEBUG] Displaying live logs..."
-	@docker compose -f $(COMPOSE_FILE) logs -f $(c)
-
 re : fclean all
 
 .PHONY: all down clean fclean re up logs

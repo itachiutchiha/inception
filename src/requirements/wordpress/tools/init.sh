@@ -1,13 +1,8 @@
 #!/bin/bash
 set -e
 
-echo "--------"
-pwd
-ls -al
-ls -al /run 
-echo "--------"
 mkdir -p /run/php
-
+ 
 while ! mysqladmin ping -h"mariadb" -u"${MYSQL_USER}" -p"${MYSQL_PASSWORD}" --silent; do
     echo "Waiting for MariaDB..."
     sleep 2
@@ -18,7 +13,7 @@ if [ ! -f wp-load.php ]; then
     echo "Downloading WordPress..."
     wp core download --allow-root
 fi
-
+ 
 # # 2. Check if configuration is missing
 if [ ! -f wp-config.php ]; then
     echo "Creating WordPress configuration..."
@@ -29,14 +24,8 @@ if [ ! -f wp-config.php ]; then
         --dbhost=mariadb \
         --allow-root
 fi
-
-# 3. Check installation state safely (temporarily disable set -e for this check)
-set +e
-wp core is-installed --allow-root
-IS_INSTALLED=$?
-set -e
-
-if [ $IS_INSTALLED -ne 0 ]; then
+ 
+if ! wp core is-installed --allow-root ; then
     echo "Installing WordPress core..."
     wp core install \
         --url="${DOMAIN_NAME}" \
@@ -56,7 +45,7 @@ if [ $IS_INSTALLED -ne 0 ]; then
     
     wp theme install astra --activate --allow-root
 fi
-
+  
 
 # Crucial fix for Inception: Ensure ownership and PHP runtime directories exist
 echo "Setting permissions..."
