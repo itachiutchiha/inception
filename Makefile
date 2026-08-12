@@ -1,5 +1,5 @@
 NAME = inception
-COMPOSE_FILE = src/docker-compose.yml
+COMPOSE_FILE = srcs/docker-compose.yml
 VOLUMES_PATH = $(HOME)/data
 
 all : up

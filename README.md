@@ -33,7 +33,7 @@ make
 ```
 Or directly with Docker Compose:
 ```
-docker compose -f src/docker-compose.yml up --build -d
+docker compose -f srcs/docker-compose.yml up --build -d
 ```
 
 ### Execution
