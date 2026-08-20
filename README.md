@@ -45,7 +45,7 @@ You should see 3 container (nginx, wordpress, mariadb) running
 
 The website can then be accessed through:
 ```
-https://oussama.42.fr or https://localhost
+https://oaitlhaj.42.fr or https://localhost
 ```
 To stop the infrastructure (Stopping and removing containers/networks) :
 ```

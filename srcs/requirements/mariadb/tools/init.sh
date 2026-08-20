@@ -1,9 +1,10 @@
 #!/bin/bash
+
 set -e
 # always create this directory — needed for socket file
 mkdir -p /run/mysqld
 chown -R mysql:mysql /run/mysqld
- 
+
 # Initialize MariaDB data directory if not already done
 if [ ! -d "/var/lib/mysql/${MYSQL_DATABASE}" ]; then
 
@@ -14,8 +15,9 @@ if [ ! -d "/var/lib/mysql/${MYSQL_DATABASE}" ]; then
 mysqld_safe --skip-networking &
 
 
-# you can use instead of sleep 5 second and it best than sleep 5 second
+# sleep untill mysqld run
 until mysqladmin ping --silent; do sleep 1; done
+
 
 mysql -u root << EOF
     CREATE DATABASE IF NOT EXISTS \`${MYSQL_DATABASE}\`;
@@ -26,7 +28,5 @@ EOF
 
 mysqladmin -u root -p${MYSQL_ROOT_PASSWORD} shutdown
 fi
-  
-# Run mysqld in the FOREGROUND as PID 1 (required by Inception rules)
-# exec mysqld --user=mysql
+
 exec "$@"

@@ -1,9 +1,8 @@
-FROM debian:bullseye
+FROM debian:12
 
-RUN apt-get update && apt-get install -y \
+RUN apt update && apt install -y \
     nginx \
-    openssl \
-    && rm -rf /var/lib/apt/lists/*
+    openssl 
 
 COPY conf/nginx.conf /etc/nginx/conf.d/w.conf
 
@@ -12,7 +11,7 @@ RUN mkdir -p /etc/nginx/ssl && \
     -newkey rsa:2048 \
     -keyout /etc/nginx/ssl/inception.key \
     -out /etc/nginx/ssl/inception.crt \
-    -subj "/C=MA/ST=Khouribga/L=Khouribga/O=42School/CN=oussama.42.fr"
+    -subj "/C=MA/ST=Khouribga/L=Khouribga/O=42School/CN=oaitlhaj.42.fr"
 
 EXPOSE 443
 

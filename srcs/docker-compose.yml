@@ -56,8 +56,3 @@ networks:
   inception:
     driver: bridge
 
-# you can remove driver: local in volumes because it's the default
-
-# you can remove driver: bridge in networks because it's the default
-
-# and you can even delet the network part because  by default, Compose already creates a network for you, even if you write nothing at all. If your compose file has zero networks: section, Compose still automatically creates a bridge network and joins every service in that compose file to it automatically

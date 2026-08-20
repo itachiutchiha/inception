@@ -1,13 +1,11 @@
 #!/bin/bash
 set -e
 
-mkdir -p /run/php
- 
 while ! mysqladmin ping -h"mariadb" -u"${MYSQL_USER}" -p"${MYSQL_PASSWORD}" --silent; do
     echo "Waiting for MariaDB..."
     sleep 2
 done
-
+   
 # 1. Check if WordPress core files are missing
 if [ ! -f wp-load.php ]; then
     echo "Downloading WordPress..."
@@ -24,7 +22,7 @@ if [ ! -f wp-config.php ]; then
         --dbhost=mariadb \
         --allow-root
 fi
- 
+
 if ! wp core is-installed --allow-root ; then
     echo "Installing WordPress core..."
     wp core install \
@@ -42,15 +40,9 @@ if ! wp core is-installed --allow-root ; then
         --user_pass="${WP_USER_PASSWORD}" \
         --role=author \
         --allow-root
-    
-    wp theme install astra --activate --allow-root
 fi
-  
 
-# Crucial fix for Inception: Ensure ownership and PHP runtime directories exist
-echo "Setting permissions..."
 chown -R www-data:www-data /var/www/html
 
 echo "Starting PHP-FPM..."
-exec php-fpm7.4 -F
-
+exec php-fpm8.2 -F
